@@ -1,0 +1,10 @@
+#Configuration for {{ iface }}
+auto {{ iface }}
+iface {{ iface }} inet static
+address {{ ip }}
+netmask {{ netmask }}
+#gateway {{ gateway }}
+post-up  ip rule add pri 1000 from {{ ip }}/32 lookup {{ table }}
+pre-down ip rule del from {{ ip }}/32 lookup {{ table }}
+post-up  ip route add default via {{ gateway }} dev {{ iface.split(':')[0] }} table {{ table }}
+pre-down ip route del default via {{ gateway }} dev {{ iface.split(':')[0] }} table {{ table }}
