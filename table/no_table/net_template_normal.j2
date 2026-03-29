@@ -1,6 +1,25 @@
-#Configuration for {{ iface }}
-auto {{ iface }}
-iface {{ iface }} inet static
-address {{ ip }}
-netmask {{ netmask }}
-#gateway {{ gateway }}
+# Bond master configuration
+auto {{ interfaces_1 }}
+iface {{ interfaces_1 }} inet manual
+bond-master bond1
+
+auto {{ interfaces_2 }}
+iface {{ interfaces_2 }} inet manual
+bond-master bond1
+
+auto bond1
+iface bond1 inet manual
+    bond-mode 4
+    bond-miimon 100
+    bond-lacp-rate 1
+    bond-slaves {{ interfaces_1 }} {{ interfaces_2 }}
+    bond-xmit_hash_policy 1
+
+{% for iface in interfaces %}
+#Configuration for {{ hostname }} _ {{ iface.name }}
+auto {{ iface.name }}
+iface {{ iface.name }} inet static
+address {{ iface.ip }}
+netmask {{ iface.netmask }}
+#gateway {{ iface.gateway }}
+{% endfor %}
