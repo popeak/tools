@@ -1,0 +1,37 @@
+- hosts: zz-kodo
+  become: yes
+
+
+  tasks:
+
+    - name: backup the interfaces's config
+      copy:
+        src: /etc/network/interfaces
+        dest: /etc/network/interfaces.bak
+        remote_src: yes
+
+    - name: modify ip address
+      replace:
+        path: /etc/network/interfaces
+        regexp: '^address\s+.*'
+        replace: 'address {{ new_ip }}'
+
+    - name: update gateway
+      replace:
+        path: /etc/network/interfaces
+        regexp: '^gateway\s+.*'
+        replace: "gateway {{ new_gateway }}"
+
+    - name: update all via gateway
+      replace:
+        path: /etc/network/interfaces
+        regexp: '10\.\d+\.\d+\.254'
+        replace: "{{ new_gateway }}"
+
+    - name: copy the file of upgrade
+      copy:
+        src: kodo.upgrade
+        dest: /opt/kodo.upgrade
+        mode: '0755'
+      tags:
+        - kodo.upgrade

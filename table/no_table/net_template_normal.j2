@@ -1,11 +1,11 @@
 # Bond master configuration
 auto {{ interfaces_1 }}
 iface {{ interfaces_1 }} inet manual
-bond-master bond1
+bond-master {{ iface1 }}
 
 auto {{ interfaces_2 }}
 iface {{ interfaces_2 }} inet manual
-bond-master bond1
+bond-master {{ iface1 }}
 
 auto bond1
 iface bond1 inet manual
@@ -15,11 +15,19 @@ iface bond1 inet manual
     bond-slaves {{ interfaces_1 }} {{ interfaces_2 }}
     bond-xmit_hash_policy 1
 
+post-up  ip route add 10.0.0.0/8     via $os_gateway dev bond0
+pre-down ip route del 10.0.0.0/8     via $os_gateway dev bond0
+post-up  ip route add 172.16.0.0/12  via $os_gateway dev bond0
+pre-down ip route del 172.16.0.0/12  via $os_gateway dev bond0
+post-up  ip route add 192.168.0.0/16 via $os_gateway dev bond0
+pre-down ip route del 192.168.0.0/16 via $os_gateway dev bond0
+post-up  ip route add 100.100.0.0/16 via $os_gateway dev bond0
+
 {% for iface in interfaces %}
-#Configuration for {{ hostname }} _ {{ iface.name }}
+# Configuration for {{ hostname }} _ {{ iface.name }}
 auto {{ iface.name }}
 iface {{ iface.name }} inet static
-address {{ iface.ip }}
-netmask {{ iface.netmask }}
-#gateway {{ iface.gateway }}
+  address {{ iface.ip }}
+  netmask {{ iface.netmask }}
+  {% if iface.gateway %}gateway {{ iface.gateway }}{% endif %}
 {% endfor %}

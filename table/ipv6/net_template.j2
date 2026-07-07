@@ -8,4 +8,4 @@ post-up  ip -6 rule add pri 1600 from {{ ip}}/128 lookup {{ table }}
 pre-down ip -6 rule del from {{ ip}}/128 lookup {{ table }}
 post-up  ip -6 route add default via {{ gateway }} dev {{ iface.split(':')[0] }} table {{ table }}
 pre-down ip -6 route del default via {{ gateway }} dev {{ iface.split(':')[0] }} table {{ table }}
-post-up  ip -6 addr change {{ ip}}/{{ netmask }} dev bond1 preferred_lft forever
+post-up  ip -6 addr change {{ ip}}/{{ netmask }} dev bond0.2000 preferred_lft forever
