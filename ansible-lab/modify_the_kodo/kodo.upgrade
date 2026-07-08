@@ -1,0 +1,6 @@
+cp /etc/{hosts,hosts.bak}
+current_ip=`ip -br a|awk '/bond0/{gsub("/24","",$NF);{print $NF}'}` 
+sed -i "/`hostname`/s/^/#/" /etc/hosts && echo "$current_ip `hostname`" >> /etc/hosts && cat /etc/hosts
+bash /home/qboxserver/collect/report.sh
+ethtool bond0|grep Speed;free -g| grep -vi swap
+sleep 1
