@@ -1,0 +1,4 @@
+ansible_host: 10.22.93.28
+new_gateway: 10.22.67.254
+new_ip: 10.22.67.54
+old_ip: 10.22.93.28

@@ -1,13 +1,13 @@
 [zz-kodo]
-zz1262 ansible_host=10.22.92.41
-zz1263 ansible_host=10.22.92.43
-zz1273 ansible_host=10.22.92.27
-zz1253 ansible_host=10.22.92.33
-zz1251 ansible_host=10.22.92.36
-zz1260 ansible_host=10.22.92.40
-zz1254 ansible_host=10.22.92.34
-zz1237 ansible_host=10.22.92.22
-zz1299 ansible_host=10.22.92.28
-zz1255 ansible_host=10.22.92.35
-zz1270 ansible_host=10.22.92.24
-zz1271 ansible_host=10.22.92.25
+zz1238 ansible_host=10.22.93.22
+zz1280 ansible_host=10.22.93.30
+zz1248 ansible_host=10.22.93.23
+zz1236 ansible_host=10.22.93.21
+zz1281 ansible_host=10.22.93.29
+zz1242 ansible_host=10.22.93.24
+zz1274 ansible_host=10.22.93.26
+zz1297 ansible_host=10.22.93.31
+zz1244 ansible_host=10.22.93.25
+zz1298 ansible_host=10.22.93.32
+zz1275 ansible_host=10.22.93.27
+zz1278 ansible_host=10.22.93.28
